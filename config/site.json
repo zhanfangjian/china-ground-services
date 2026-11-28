@@ -1,0 +1,16 @@
+{
+  "name": "China Ground Services",
+  "tagline": "On-the-ground services for visitors to China",
+  "host": "",
+  "lastmod": "2026-11-27",
+  "contactEmail": "",
+  "legalName": "",
+  "licenseNote": "",
+  "todo": [
+    "Register a domain and fill config/site.json host, then run scripts/build-sitemap.py",
+    "Fill contactEmail so the inquiry form and mailto links work",
+    "Fill legalName and licenseNote (operating entity and any travel-agency licence reference)",
+    "Replace placeholder service copy in services/*.html with real scope, pricing basis and lead times",
+    "Decide the delivery model text on trust/index.html (in-house vs licensed partner fulfilment)"
+  ]
+}
