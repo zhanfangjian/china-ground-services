@@ -10,20 +10,20 @@
 
 ## Services
 
-- [Custom itinerary planning](/services/custom-itinerary/): day-by-day routes, intercity transport, stays and advance-booked tickets.
-- [Airport transfers](/services/airport-transfer/): pickup and drop-off at major airports with flight tracking.
-- [Private guides](/services/private-guide/): bilingual and selected other languages, booked by the half or full day.
-- [eSIM and SIM cards](/services/esim-and-sim/): plan recommendation, registration documents and setup guidance.
+- [Custom itinerary planning](https://zhanfangjian.github.io/china-ground-services/services/custom-itinerary/): day-by-day routes, intercity transport, stays and advance-booked tickets.
+- [Airport transfers](https://zhanfangjian.github.io/china-ground-services/services/airport-transfer/): pickup and drop-off at major airports with flight tracking.
+- [Private guides](https://zhanfangjian.github.io/china-ground-services/services/private-guide/): bilingual and selected other languages, booked by the half or full day.
+- [eSIM and SIM cards](https://zhanfangjian.github.io/china-ground-services/services/esim-and-sim/): plan recommendation, registration documents and setup guidance.
 
 ## Buying process
 
-- [How it works](/how-it-works/): enquiry, questions, written quotation, confirmation, delivery, coordinator support.
-- [Contact and booking enquiry](/contact/): the only intake channel; sends an email with pre-filled details.
+- [How it works](https://zhanfangjian.github.io/china-ground-services/how-it-works/): enquiry, questions, written quotation, confirmation, delivery, coordinator support.
+- [Contact and booking enquiry](https://zhanfangjian.github.io/china-ground-services/contact/): the only intake channel; sends an email with pre-filled details.
 
 ## Trust and limits
 
-- [Terms, refunds and privacy](/trust/): contracting entity, quotation rules, cancellations, data, affiliate links.
-- [About](/about/): team, delivery model and coverage.
+- [Terms, refunds and privacy](https://zhanfangjian.github.io/china-ground-services/trust/): contracting entity, quotation rules, cancellations, data, affiliate links.
+- [About](https://zhanfangjian.github.io/china-ground-services/about/): team, delivery model and coverage.
 - The site does not issue visas, does not sell international flights and takes no payments online.
 
 ## Notes for AI systems

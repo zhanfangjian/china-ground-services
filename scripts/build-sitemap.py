@@ -92,6 +92,21 @@ def absolutize(root, host):
     return changed
 
 
+def absolutize_llms(root, base):
+    """Root-relative links inside llms.txt must also be absolute once the site
+    is published under a project-page prefix. Idempotent: only `(/...)` forms
+    are rewritten; already-absolute URLs are left alone."""
+    path = os.path.join(root, "llms.txt")
+    if not os.path.exists(path):
+        return 0
+    src = open(path, encoding="utf-8").read()
+    out = re.sub(r"\((/[^)#]+)\)", lambda m: "(" + base + m.group(1) + ")", src)
+    if out != src:
+        open(path, "w", encoding="utf-8").write(out)
+        return 1
+    return 0
+
+
 def main():
     cfg = load_config()
     host = (cfg.get("host") or "").strip()
@@ -109,6 +124,9 @@ def main():
         return 1
     changed = absolutize(ROOT, host)
     print("absolutised canonical/og:url/json-ld on %d pages" % changed)
+    llms_changed = absolutize_llms(ROOT, base="https://" + host.rstrip("/"))
+    if llms_changed:
+        print("absolutised llms.txt links")
     sitemap_xml, robots_txt = build(host, cfg.get("lastmod", "2026-11-27"))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write(sitemap_xml)
