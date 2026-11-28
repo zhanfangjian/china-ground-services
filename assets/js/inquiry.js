@@ -1,13 +1,19 @@
-/* Inquiry form: client-side validation plus a mailto hand-off.
-   The contact address lives only in config/site.json (single source of truth).
-   When no address is configured, or the page is opened from file:// where fetch
-   is blocked, the form blocks submission and says exactly what is missing. */
+/* Inquiry form: client-side validation plus a two-tier hand-off.
+   config/site.json is the single source of truth:
+     - contactEmail: shown on the page and used for the mailto fallback;
+     - formEndpoint: optional direct-delivery endpoint (FormSubmit ajax). When set,
+       the enquiry is POSTed there as JSON; when it is unreachable (offline, or a
+       file:// page where fetch is blocked) we fall back to opening the visitor's
+       email app pre-filled. Nothing is stored in the browser.
+*/
 (function () {
   var form = document.getElementById("inquiry-form");
   if (!form) return;
 
   var status = document.getElementById("form-status");
   var email = "";
+  var endpoint = "";
+  var busy = false;
 
   function loadConfig() {
     var attempts = ["../config/site.json", "/config/site.json"];
@@ -20,8 +26,11 @@
     }, Promise.reject()).catch(function () { return null; });
   }
 
-  function paintEmail(cfg) {
-    if (cfg && cfg.contactEmail) email = cfg.contactEmail;
+  function paintConfig(cfg) {
+    if (cfg) {
+      if (cfg.contactEmail) email = cfg.contactEmail;
+      if (cfg.formEndpoint) endpoint = String(cfg.formEndpoint);
+    }
     var slots = document.querySelectorAll("[data-email]");
     slots.forEach(function (el) {
       if (email) {
@@ -46,8 +55,65 @@
     return el ? el.value.trim() : "";
   }
 
+  function setBusy(next) {
+    busy = next;
+    var btn = form.querySelector('button[type="submit"]');
+    if (!btn) return;
+    btn.disabled = next;
+    btn.textContent = next ? "Sending…" : "Send enquiry";
+  }
+
+  function bodyText() {
+    return [
+      "Name: " + val("f-name"),
+      "Email: " + val("f-email"),
+      "Destination(s): " + val("f-destination"),
+      "Travel dates: " + val("f-dates"),
+      "Travellers: " + (val("f-people") || "not specified"),
+      "Budget range: " + (val("f-budget") || "not specified"),
+      "Notes: " + (val("f-notes") || "-")
+    ].join("\n");
+  }
+
+  function openMailto(dest, dates, text) {
+    var subject = encodeURIComponent("Booking enquiry — " + dest + " (" + dates + ")");
+    window.location.href = "mailto:" + email + "?subject=" + subject +
+      "&body=" + encodeURIComponent(text);
+  }
+
+  function deliver(dest, dates, name, mail, text) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 12000);
+    var payload = {
+      name: name,
+      email: mail,
+      _replyto: mail,
+      _subject: "Booking enquiry — " + dest + " (" + dates + ")",
+      message: text
+    };
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("endpoint status " + r.status);
+      return r.text().catch(function () { return ""; });
+    }).then(function () {
+      setBusy(false);
+      form.reset();
+      show("Thank you — your enquiry has been sent to our coordinator. We reply within one working day.", true);
+    }).catch(function () {
+      setBusy(false);
+      openMailto(dest, dates, text);
+      show("Direct delivery did not go through, so we opened your email app with the enquiry pre-filled. Nothing is stored on this site.", false);
+    });
+  }
+
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    if (busy) return;
     if (!email) {
       show("We cannot take enquiries yet: the contact address is not configured.", false);
       return;
@@ -64,23 +130,15 @@
       show("Please enter a valid email address so we can reply.", false);
       return;
     }
-    var people = val("f-people");
-    var budget = val("f-budget");
-    var notes = val("f-notes");
-    var body = [
-      "Name: " + name,
-      "Email: " + mail,
-      "Destination(s): " + dest,
-      "Travel dates: " + dates,
-      "Travellers: " + (people || "not specified"),
-      "Budget range: " + (budget || "not specified"),
-      "Notes: " + (notes || "-")
-    ].join("\n");
-    var subject = encodeURIComponent("Booking enquiry — " + dest + " (" + dates + ")");
-    window.location.href = "mailto:" + email + "?subject=" + subject +
-      "&body=" + encodeURIComponent(body);
-    show("Opening your email app with the enquiry pre-filled. Nothing is stored on this site.", true);
+    var text = bodyText();
+    if (endpoint) {
+      setBusy(true);
+      deliver(dest, dates, name, mail, text);
+    } else {
+      openMailto(dest, dates, text);
+      show("Opening your email app with the enquiry pre-filled. Nothing is stored on this site.", true);
+    }
   });
 
-  loadConfig().then(paintEmail).catch(function () { paintEmail(null); });
+  loadConfig().then(paintConfig).catch(function () { paintConfig(null); });
 })();

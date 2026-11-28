@@ -218,3 +218,14 @@ details.faq-item p { margin: 0; padding: 0 0 14px; color: var(--muted); }
   .cta-band { padding: 26px 22px; }
   .inquiry-form { padding: 20px; }
 }
+
+/* ---------- Hero media ---------- */
+.hero-media { margin: 28px 0 0; }
+.hero-media img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 760px) {
+  .hero-media { margin-top: 20px; }
+}

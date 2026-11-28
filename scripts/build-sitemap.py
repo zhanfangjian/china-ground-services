@@ -52,7 +52,8 @@ def discover_pages():
 def build(host, lastmod):
     urls = []
     for path in discover_pages():
-        loc = "https://" + host.rstrip("/") + path
+        p = path if path == "/" else path.rstrip("/") + "/"
+        loc = "https://" + host.rstrip("/") + p
         urls.append((loc, lastmod))
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -73,7 +74,9 @@ def absolutize(root, host):
     base = "https://" + host.rstrip("/")
     canonical_re = re.compile(r'(<link rel="canonical" href=")(/[^"]*)(">)')
     og_re = re.compile(r'(<meta property="og:url" content=")(/[^"]*)(">)')
-    ld_key_re = re.compile(r'("(?:url|item|@id|mainEntityOfPage)":\s*")(/[^"]*)(")')
+    img_re = re.compile(r'(<meta (?:property="og:image"|name="twitter:image") content=")'
+                        r'(/[^"]*)(">)')
+    ld_key_re = re.compile(r'("(?:url|item|@id|mainEntityOfPage|logo)":\s*")(/[^"]*)(")')
     changed = 0
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in ("scripts", "config")]
@@ -85,6 +88,7 @@ def absolutize(root, host):
             orig = src
             src = canonical_re.sub(lambda m: m.group(1) + base + m.group(2) + m.group(3), src)
             src = og_re.sub(lambda m: m.group(1) + base + m.group(2) + m.group(3), src)
+            src = img_re.sub(lambda m: m.group(1) + base + m.group(2) + m.group(3), src)
             src = ld_key_re.sub(lambda m: m.group(1) + base + m.group(2) + m.group(3), src)
             if src != orig:
                 open(path, "w", encoding="utf-8").write(src)
