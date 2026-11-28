@@ -102,7 +102,7 @@ def check_inventories(problems):
             target = resolve(ROOT, url.split("#")[0])
             if target is None or not os.path.exists(target):
                 problems.append(f"llms.txt: broken internal link {url}")
-        listed = set(re.findall(r"\(/services/([a-z-]+)/\)?", src))
+        listed = set(re.findall(r"\((?:https?://[^)]+)?/services/([a-z-]+)/\)", src))
         if actual - listed:
             problems.append(f"llms.txt: missing services {sorted(actual - listed)}")
         if listed - actual:
