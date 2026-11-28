@@ -1,13 +1,13 @@
 {
   "name": "China Ground Services",
   "tagline": "On-the-ground services for visitors to China",
-  "host": "",
+  "host": "zhanfangjian.github.io/china-ground-services",
   "lastmod": "2026-11-27",
   "contactEmail": "",
   "legalName": "",
   "licenseNote": "",
   "todo": [
-    "Register a domain and fill config/site.json host, then run scripts/build-sitemap.py",
+    "Register the domain chinaground.com and update config/site.json host (then rerun scripts/build-sitemap.py)",
     "Fill contactEmail so the inquiry form and mailto links work",
     "Fill legalName and licenseNote (operating entity and any travel-agency licence reference)",
     "Replace placeholder service copy in services/*.html with real scope, pricing basis and lead times",
