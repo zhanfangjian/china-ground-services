@@ -9,7 +9,6 @@
   "licenseNote": "",
   "todo": [
     "Register the domain chinaground.com and update config/site.json host (then rerun scripts/build-sitemap.py)",
-    "Open the FormSubmit activation email once, then send one test enquiry end-to-end",
     "Fill legalName and licenseNote (operating entity and any travel-agency licence reference)",
     "Replace placeholder service copy in services/*.html with real scope, pricing basis and lead times",
     "Decide the delivery model text on trust/index.html (in-house vs licensed partner fulfilment)"
