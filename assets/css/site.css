@@ -110,17 +110,17 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ---------- Scroll reveal ---------- */
 .js [data-reveal] {
-  opacity: 0; transform: translateY(22px);
-  transition: opacity .85s cubic-bezier(.2,.6,.2,1), transform .85s cubic-bezier(.2,.6,.2,1);
+opacity: 0; transform: translateY(22px); visibility: hidden;
+transition: opacity .85s cubic-bezier(.2,.6,.2,1), transform .85s cubic-bezier(.2,.6,.2,1);
 }
-.js [data-reveal].revealed { opacity: 1; transform: none; }
+.js [data-reveal].revealed { opacity: 1; transform: none; visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: .01ms !important; animation-iteration-count: 1 !important;
     transition-duration: .01ms !important; transition-delay: 0ms !important;
   }
-  .js [data-reveal] { opacity: 1; transform: none; }
+  .js [data-reveal] { opacity: 1; transform: none; visibility: visible; }
 }
 a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s ease; }
 a:hover { color: var(--brand-dark); }
@@ -311,6 +311,7 @@ details.faq-item p { margin: 0; padding: 0 0 16px; color: var(--muted); }
   .js [data-reveal], [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+    visibility: visible !important;
     transition: none !important;
   }
   .cta-band, .card, .callout, .faq-item { box-shadow: none; }
