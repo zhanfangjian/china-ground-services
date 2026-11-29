@@ -61,11 +61,15 @@
     });
   }
 
-  function flagInvalid(id) {
+  function markInvalid(id) {
     var el = document.getElementById(id);
-    if (!el) return;
-    el.setAttribute("aria-invalid", "true");
-    el.focus();
+    if (el) el.setAttribute("aria-invalid", "true");
+  }
+
+  function flagInvalid(id) {
+    markInvalid(id);
+    var el = document.getElementById(id);
+    if (el) el.focus();
   }
 
   function setBusy(next) {
@@ -114,15 +118,19 @@
       clearTimeout(timer);
       if (!r.ok) throw new Error("endpoint status " + r.status);
       return r.text().catch(function () { return ""; });
-    }).then(function () {
+    }).then(function (txt) {
+      var rejected = /"success"\s*:\s*"?false/i.test(txt) || /needs Activation/i.test(txt);
+      if (rejected) throw new Error("endpoint not activated");
       setBusy(false);
       form.reset();
       clearInvalid();
       show("Thank you — your enquiry has been sent to our coordinator. We reply within one working day.", true);
-    }).catch(function () {
+    }).catch(function (err) {
       setBusy(false);
       openMailto(dest, dates, text);
-      show("Direct delivery did not go through, so we opened your email app with the enquiry pre-filled. Nothing is stored on this site.", false);
+      show(err && err.message === "endpoint not activated"
+        ? "Direct delivery is not activated yet, so we opened your email app with the enquiry pre-filled. Nothing is stored on this site."
+        : "Direct delivery did not go through, so we opened your email app with the enquiry pre-filled. Nothing is stored on this site.", false);
     });
   }
 
@@ -138,13 +146,14 @@
     var dest = val("f-destination");
     var dates = val("f-dates");
     clearInvalid();
-    var firstMissing = null;
-    [["f-name", name], ["f-destination", dest], ["f-dates", dates]].forEach(function (pair) {
-      if (!pair[1] && !firstMissing) firstMissing = pair[0];
+    var missing = [["f-name", name], ["f-destination", dest], ["f-dates", dates]].filter(function (pair) {
+      return !pair[1];
     });
-    if (firstMissing) {
+    if (missing.length) {
       show("Please fill in your name, destination and travel dates.", false);
-      flagInvalid(firstMissing);
+      missing.forEach(function (pair) { markInvalid(pair[0]); });
+      var firstField = document.getElementById(missing[0][0]);
+      if (firstField) firstField.focus();
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
