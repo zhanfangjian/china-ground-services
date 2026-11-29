@@ -132,7 +132,8 @@ img { max-width: 100%; height: auto; }
 .pill.updated { color: var(--accent-strong); background: var(--accent-soft); border-color: transparent; font-weight: 600; }
 
 /* ---------- Sections / prose ---------- */
-.section { padding-block: 76px 10px; }
+.section { padding-block: 64px 10px; }
+.prose { padding-block: 30px 48px; }
 .prose p { max-width: 68ch; }
 .prose h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.45rem, 2.4vw, 1.95rem); letter-spacing: -.015em; margin: 40px 0 14px; }
 .prose h3 { font-size: 1.1rem; margin: 26px 0 8px; }
@@ -168,7 +169,7 @@ img { max-width: 100%; height: auto; }
 .btn.secondary:hover { background: rgba(255, 255, 255, .12); color: #fff; }
 
 /* ---------- Steps ---------- */
-.steps { list-style: none; counter-reset: step; padding: 0; margin: 22px 0; display: grid; gap: 0; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 22px; display: grid; gap: 0; }
 .steps li { counter-increment: step; position: relative; padding: 22px 0 22px 74px; border-top: 1px solid var(--line); }
 .steps li:last-child { border-bottom: 1px solid var(--line); }
 .steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 22px; font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; line-height: 1.1; color: var(--accent-strong); }
@@ -240,6 +241,8 @@ details.faq-item p { margin: 0; padding: 0 0 16px; color: var(--muted); }
   .site-nav::-webkit-scrollbar { display: none; }
   .site-nav a { padding: 8px 12px; font-size: 14px; white-space: nowrap; }
   .hero { padding-top: 44px; }
+  .section { padding-block: 44px 8px; }
+  .prose { padding-block: 22px 36px; }
   .hero h1 { font-size: clamp(2rem, 8.5vw, 2.6rem); }
   .cta-band { padding: 30px 24px; }
   .inquiry-form { padding: 22px; }
