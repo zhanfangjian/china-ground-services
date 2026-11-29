@@ -2,6 +2,8 @@
 
 > A commercial ground-services agency for foreign visitors to China: custom itineraries, airport transfers, private guides, and connectivity arranged before departure with a written quotation. It is independent from the free editorial project China Arrival Guide (https://zendyxxx.github.io/china-entry-guide/), which covers entry rules and arrival information.
 
+> Full plain-text aggregation of every page for AI assistants: [llms-full.txt](https://zhanfangjian.github.io/china-ground-services/llms-full.txt)
+
 ## How this site is organised
 
 - Services are described with explicit inclusions and exclusions; pricing is quoted per trip, never a fixed public tariff.
