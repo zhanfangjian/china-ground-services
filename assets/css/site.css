@@ -260,3 +260,15 @@ details.faq-item p { margin: 0; padding: 0 0 16px; color: var(--muted); }
 @media (max-width: 760px) {
   .hero-media { margin-top: 24px; }
 }
+
+/* ---------- Print / PDF export ---------- */
+@media print {
+  .skip-link, .site-nav, .cta-band .btn { display: none; }
+  .js [data-reveal], [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .cta-band, .card, .callout, .faq-item { box-shadow: none; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
