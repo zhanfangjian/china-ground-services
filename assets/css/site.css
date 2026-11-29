@@ -64,7 +64,7 @@
     "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --shadow-sm: 0 1px 2px rgba(14, 26, 38, .05);
   --shadow-md: 0 26px 50px -22px rgba(14, 26, 38, .28);
-  --ring: rgba(156, 124, 46, .30);
+  --focus-line: #7d631f;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -88,7 +88,7 @@
     --ok-soft: #12291f;
     --warn: #e0a45c;
     --warn-soft: #2a1f10;
-    --ring: rgba(211, 171, 84, .35);
+    --focus-line: #e3c384;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
     --shadow-md: 0 24px 50px -20px rgba(0, 0, 0, .65);
   }
@@ -128,7 +128,7 @@ img { max-width: 100%; height: auto; }
 
 .skip-link { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--bg); padding: 10px 16px; z-index: 99; }
 .skip-link:focus { left: 8px; top: 8px; }
-:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus-line); outline-offset: 2px; }
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 26px; }
 
 /* ---------- Editorial accents ---------- */
@@ -245,7 +245,7 @@ details.faq-item p { margin: 0; padding: 0 0 16px; color: var(--muted); }
   background: var(--bg); color: var(--ink); font: inherit; font-size: 15.5px;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
-.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--ring); border-color: var(--accent); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--focus-line); border-color: var(--accent); }
 .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--warn); background: var(--warn-soft); }
 .field [aria-invalid="true"]:focus { outline-color: var(--warn); }
 .field textarea { min-height: 130px; resize: vertical; }
