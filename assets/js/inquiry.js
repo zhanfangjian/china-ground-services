@@ -55,11 +55,25 @@
     return el ? el.value.trim() : "";
   }
 
+  function clearInvalid() {
+    form.querySelectorAll("[aria-invalid]").forEach(function (el) {
+      el.removeAttribute("aria-invalid");
+    });
+  }
+
+  function flagInvalid(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.setAttribute("aria-invalid", "true");
+    el.focus();
+  }
+
   function setBusy(next) {
     busy = next;
     var btn = form.querySelector('button[type="submit"]');
     if (!btn) return;
     btn.disabled = next;
+    btn.setAttribute("aria-busy", String(next));
     btn.textContent = next ? "Sending…" : "Send enquiry";
   }
 
@@ -103,6 +117,7 @@
     }).then(function () {
       setBusy(false);
       form.reset();
+      clearInvalid();
       show("Thank you — your enquiry has been sent to our coordinator. We reply within one working day.", true);
     }).catch(function () {
       setBusy(false);
@@ -122,12 +137,19 @@
     var mail = val("f-email");
     var dest = val("f-destination");
     var dates = val("f-dates");
-    if (!name || !dest || !dates) {
+    clearInvalid();
+    var firstMissing = null;
+    [["f-name", name], ["f-destination", dest], ["f-dates", dates]].forEach(function (pair) {
+      if (!pair[1] && !firstMissing) firstMissing = pair[0];
+    });
+    if (firstMissing) {
       show("Please fill in your name, destination and travel dates.", false);
+      flagInvalid(firstMissing);
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
       show("Please enter a valid email address so we can reply.", false);
+      flagInvalid("f-email");
       return;
     }
     var text = bodyText();
