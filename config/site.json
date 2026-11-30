@@ -8,7 +8,8 @@
   "legalName": "",
   "licenseNote": "",
   "todo": [
-    "Register the domain chinaground.com and update config/site.json host (then rerun scripts/build-sitemap.py)",
+    "Register a domain (recommended chinaground.travel; .com is taken) then run: python scripts/switch-domain.py --new-host <domain>",
+    "Activate the FormSubmit form (email link) and remove the pre-launch warning on contact/index.html",
     "Fill legalName and licenseNote (operating entity and any travel-agency licence reference)",
     "Replace placeholder service copy in services/*.html with real scope, pricing basis and lead times",
     "Decide the delivery model text on trust/index.html (in-house vs licensed partner fulfilment)"
