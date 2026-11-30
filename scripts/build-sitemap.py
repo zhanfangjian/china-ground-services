@@ -5,11 +5,16 @@ Usage:
     python scripts/build-sitemap.py            # needs config/site.json host; absolutises
                                               # canonical/og:url/JSON-LD paths, writes
                                               # robots.txt + sitemap.xml at site root
+    python scripts/build-sitemap.py --old-host <previous host>
+                                              # domain switch: also repoint URLs that
+                                              # still carry the previous host
     python scripts/build-sitemap.py --check    # validate config and page inventory only
 
 Canonical links and Open Graph URLs start life as root-relative paths so the tree can
 be previewed before a domain exists. Once the host is configured, this script rewrites
-them to absolute https URLs (idempotently), then generates the sitemap.
+them to absolute https URLs (idempotently), then generates the sitemap. Absolute URLs
+are only rewritten when their authority matches the current host (or the explicit
+--old-host during a switch); third-party links are never touched.
 """
 import json
 import os
@@ -68,15 +73,71 @@ def build(host, lastmod):
     return "\n".join(sitemap) + "\n", "\n".join(robots) + "\n"
 
 
-def absolutize(root, host):
+def _repoint(raw, base, known_paths, authorities):
+    """Return `raw` repointed at `base`, or None when it must be left alone.
+    Relative paths are always repointed. Absolute URLs are only touched when
+    their authority is explicitly trusted (current host, plus the previous
+    host during a domain switch) AND their path matches a known page/resource,
+    which keeps third-party links (e.g. a sister site on another GitHub
+    account) from being hijacked."""
+    if not (raw.startswith("http://") or raw.startswith("https://")):
+        return base + raw
+    body = raw.split("://", 1)[1]
+    auth = body.split("/", 1)[0].lower()
+    if auth not in authorities:
+        return None
+    idx = body.find("/")
+    while idx != -1:
+        rem = body[idx:]
+        core = rem.split("#", 1)[0].split("?", 1)[0]
+        norm = core.rstrip("/") or "/"
+        if norm in known_paths or norm.startswith("/assets/"):
+            return base + rem
+        idx = body.find("/", idx + 1)
+    return None
+
+
+def _make_abs(base, known_paths, authorities):
+    """Build a rewrite function for canonical/og/JSON-LD captures (3 groups)."""
+    def fix(m):
+        new = _repoint(m.group(2), base, known_paths, authorities)
+        if new is None:
+            return m.group(0)
+        return m.group(1) + new + m.group(3)
+    return fix
+
+
+def known_paths():
+    """Canonical path slugs that belong to this site: every page plus root-level
+    files that may be referenced from meta/JSON-LD/llms.txt (404, llms.txt,
+    llms-full.txt, sitemap, robots)."""
+    known = set()
+    for p in discover_pages():
+        known.add(p.rstrip("/") or "/")
+    known.update({"/404.html", "/llms.txt", "/llms-full.txt",
+                  "/sitemap.xml", "/robots.txt"})
+    return known
+
+
+def _authorities(host, old_host):
+    auth = {host.split("/")[0].lower()}
+    if old_host:
+        auth.add(old_host.split("/")[0].lower())
+    return auth
+
+
+def absolutize(root, host, old_host=None):
     """Rewrite canonical hrefs, og:url contents and JSON-LD url-like values to
-    absolute URLs. Idempotent."""
+    the configured host. Handles both root-relative paths and already-absolutised
+    URLs; pass `old_host` (previous config host) when switching domains.
+    Idempotent for the same host; third-party URLs are never touched."""
     base = "https://" + host.rstrip("/")
-    canonical_re = re.compile(r'(<link rel="canonical" href=")(/[^"]*)(">)')
-    og_re = re.compile(r'(<meta property="og:url" content=")(/[^"]*)(">)')
+    fix = _make_abs(base, known_paths(), _authorities(host.rstrip("/"), old_host))
+    canonical_re = re.compile(r'(<link rel="canonical" href=")([^"]*)(">)')
+    og_re = re.compile(r'(<meta property="og:url" content=")([^"]*)(">)')
     img_re = re.compile(r'(<meta (?:property="og:image"|name="twitter:image") content=")'
-                        r'(/[^"]*)(">)')
-    ld_key_re = re.compile(r'("(?:url|item|@id|mainEntityOfPage|logo)":\s*")(/[^"]*)(")')
+                        r'([^"]*)(">)')
+    ld_key_re = re.compile(r'("(?:url|item|@id|mainEntityOfPage|logo)":\s*")([^"]*)(")')
     changed = 0
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in ("scripts", "config")]
@@ -86,25 +147,34 @@ def absolutize(root, host):
             path = os.path.join(dirpath, name)
             src = open(path, encoding="utf-8").read()
             orig = src
-            src = canonical_re.sub(lambda m: m.group(1) + base + m.group(2) + m.group(3), src)
-            src = og_re.sub(lambda m: m.group(1) + base + m.group(2) + m.group(3), src)
-            src = img_re.sub(lambda m: m.group(1) + base + m.group(2) + m.group(3), src)
-            src = ld_key_re.sub(lambda m: m.group(1) + base + m.group(2) + m.group(3), src)
+            src = canonical_re.sub(fix, src)
+            src = og_re.sub(fix, src)
+            src = img_re.sub(fix, src)
+            src = ld_key_re.sub(fix, src)
             if src != orig:
                 open(path, "w", encoding="utf-8").write(src)
                 changed += 1
     return changed
 
 
-def absolutize_llms(root, base):
-    """Root-relative links inside llms.txt must also be absolute once the site
-    is published under a project-page prefix. Idempotent: only `(/...)` forms
-    are rewritten; already-absolute URLs are left alone."""
+def absolutize_llms(root, base, authorities):
+    """Links inside llms.txt must point at the configured host. Accepts both
+    root-relative `(path)` and already-absolute `(https://...) forms so a domain
+    switch re-points them; idempotent for the same host. Third-party links
+    (other authorities) are left untouched."""
     path = os.path.join(root, "llms.txt")
     if not os.path.exists(path):
         return 0
+    known = known_paths()
+
+    def fix(m):
+        new = _repoint(m.group(1), base, known, authorities)
+        if new is None:
+            return "(" + m.group(1) + ")"
+        return "(" + new + ")"
+
     src = open(path, encoding="utf-8").read()
-    out = re.sub(r"\((/[^)#]+)\)", lambda m: "(" + base + m.group(1) + ")", src)
+    out = re.sub(r"\((https?://[^)#]+|/[^)#]+)\)", fix, src)
     if out != src:
         open(path, "w", encoding="utf-8").write(out)
         return 1
@@ -126,9 +196,15 @@ def main():
     if not host:
         print("ERROR: config/site.json has no host. Fill it first.")
         return 1
-    changed = absolutize(ROOT, host)
+    old_host = None
+    if "--old-host" in sys.argv:
+        i = sys.argv.index("--old-host")
+        if i + 1 < len(sys.argv):
+            old_host = sys.argv[i + 1].strip()
+    auth = _authorities(host, old_host)
+    changed = absolutize(ROOT, host, old_host)
     print("absolutised canonical/og:url/json-ld on %d pages" % changed)
-    llms_changed = absolutize_llms(ROOT, base="https://" + host.rstrip("/"))
+    llms_changed = absolutize_llms(ROOT, base="https://" + host.rstrip("/"), authorities=auth)
     if llms_changed:
         print("absolutised llms.txt links")
     sitemap_xml, robots_txt = build(host, cfg.get("lastmod", "2026-11-27"))
