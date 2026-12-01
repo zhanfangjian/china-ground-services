@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zhanfangjian.github.io/china-ground-services/sitemap.xml
+Sitemap: https://china-ground-services.pages.dev/sitemap.xml
