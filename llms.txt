@@ -1,6 +1,6 @@
 # China Ground Services
 
-> A commercial ground-services agency for foreign visitors to China: custom itineraries, airport transfers, private guides, and connectivity arranged before departure with a written quotation. It is independent from the free editorial project China Arrival Guide (https://zendyxxx.github.io/china-entry-guide/), which covers entry rules and arrival information.
+> A commercial ground-services agency for foreign visitors to China: custom itineraries, airport transfers, private guides, and connectivity arranged before departure with a written quotation. It is independent from the free editorial project China Arrival Guide (https://zhanfangjian.github.io/), which covers entry rules and arrival information.
 
 > Full plain-text aggregation of every page for AI assistants: [llms-full.txt](https://zhanfangjian.github.io/china-ground-services/llms-full.txt)
 
@@ -16,6 +16,7 @@
 - [Airport transfers](https://zhanfangjian.github.io/china-ground-services/services/airport-transfer/): pickup and drop-off at major airports with flight tracking.
 - [Private guides](https://zhanfangjian.github.io/china-ground-services/services/private-guide/): bilingual and selected other languages, booked by the half or full day.
 - [eSIM and SIM cards](https://zhanfangjian.github.io/china-ground-services/services/esim-and-sim/): plan recommendation, registration documents and setup guidance.
+- [China travel agency](https://zhanfangjian.github.io/china-ground-services/services/china-travel-agency/): the whole trip planned in one written quotation, with named local partners for each part.
 
 ## Buying process
 
