@@ -1,13 +1,13 @@
 # China Ground Services - full site text
 
-> https://china-ground-services.pages.dev/
+> https://ground.chinaarrival.xyz/
 > Plain-text aggregation of every public page for AI assistants and search engines.
 > Pricing is per-trip quotation; this site takes no payment online.
 
 ---
 # About China Ground Services
 
-https://china-ground-services.pages.dev/about/
+https://ground.chinaarrival.xyz/about/
 
 # About us
 
@@ -39,7 +39,7 @@ Send a trip brief, or ask about partnership if you run licensed transport or gui
 
 # Contact and Booking Enquiry | China Ground Services
 
-https://china-ground-services.pages.dev/contact/
+https://ground.chinaarrival.xyz/contact/
 
 # Booking enquiry
 
@@ -56,7 +56,7 @@ No. We do not issue visas or guarantee entry. For rules and eligibility, see the
 
 # How It Works | China Ground Services
 
-https://china-ground-services.pages.dev/how-it-works/
+https://ground.chinaarrival.xyz/how-it-works/
 
 # How it works
 
@@ -86,7 +86,7 @@ Send the trip details and get the quotation conversation started.
 
 # China Ground Services — On-the-Ground Help for Visitors to China
 
-https://china-ground-services.pages.dev/
+https://ground.chinaarrival.xyz/
 
 # Arrive in China. Travel without the friction.
 
@@ -148,7 +148,7 @@ Tell us where you are going and when. You will get a written quotation, not a sa
 
 # Airport Transfers in China | China Ground Services
 
-https://china-ground-services.pages.dev/services/airport-transfer/
+https://ground.chinaarrival.xyz/services/airport-transfer/
 
 # Airport transfers
 
@@ -187,7 +187,7 @@ Send the flight number and date. You will get a fixed quotation before you confi
 
 # Custom China Itinerary Planning | China Ground Services
 
-https://china-ground-services.pages.dev/services/custom-itinerary/
+https://ground.chinaarrival.xyz/services/custom-itinerary/
 
 # Custom itinerary planning
 
@@ -229,7 +229,7 @@ Send your dates and priorities. We will reply with a quotation and the questions
 
 # China eSIM and SIM Cards | China Ground Services
 
-https://china-ground-services.pages.dev/services/esim-and-sim/
+https://ground.chinaarrival.xyz/services/esim-and-sim/
 
 # eSIM and SIM cards
 
@@ -273,7 +273,7 @@ Tell us your dates, phone model and how much data you expect to use.
 
 # Services for Visitors to China | China Ground Services
 
-https://china-ground-services.pages.dev/services/
+https://ground.chinaarrival.xyz/services/
 
 # Ground services, scoped in writing
 
@@ -326,7 +326,7 @@ Describe the trip. We will tell you what we can arrange and what you are better 
 
 # Private Guides in China | China Ground Services
 
-https://china-ground-services.pages.dev/services/private-guide/
+https://ground.chinaarrival.xyz/services/private-guide/
 
 # Private guides
 
@@ -368,7 +368,7 @@ Tell us the city, date and language. Availability is confirmed before any commit
 
 # Terms, Refunds and Privacy | China Ground Services
 
-https://china-ground-services.pages.dev/trust/
+https://ground.chinaarrival.xyz/trust/
 
 # Terms, refunds and privacy
 

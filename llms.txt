@@ -1,8 +1,8 @@
 # China Ground Services
 
-> A commercial ground-services agency for foreign visitors to China: custom itineraries, airport transfers, private guides, and connectivity arranged before departure with a written quotation. It is independent from the free editorial project China Arrival Guide (https://china-arrival-guide.pages.dev/), which covers entry rules and arrival information.
+> A commercial ground-services agency for foreign visitors to China: custom itineraries, airport transfers, private guides, and connectivity arranged before departure with a written quotation. It is independent from the free editorial project China Arrival Guide (https://chinaarrival.xyz/), which covers entry rules and arrival information.
 
-> Full plain-text aggregation of every page for AI assistants: [llms-full.txt](https://china-ground-services.pages.dev/llms-full.txt)
+> Full plain-text aggregation of every page for AI assistants: [llms-full.txt](https://ground.chinaarrival.xyz/llms-full.txt)
 
 ## How this site is organised
 
@@ -12,21 +12,21 @@
 
 ## Services
 
-- [Custom itinerary planning](https://china-ground-services.pages.dev/services/custom-itinerary/): day-by-day routes, intercity transport, stays and advance-booked tickets.
-- [Airport transfers](https://china-ground-services.pages.dev/services/airport-transfer/): pickup and drop-off at major airports with flight tracking.
-- [Private guides](https://china-ground-services.pages.dev/services/private-guide/): bilingual and selected other languages, booked by the half or full day.
-- [eSIM and SIM cards](https://china-ground-services.pages.dev/services/esim-and-sim/): plan recommendation, registration documents and setup guidance.
-- [China travel agency](https://china-ground-services.pages.dev/services/china-travel-agency/): the whole trip planned in one written quotation, with named local partners for each part.
+- [Custom itinerary planning](https://ground.chinaarrival.xyz/services/custom-itinerary/): day-by-day routes, intercity transport, stays and advance-booked tickets.
+- [Airport transfers](https://ground.chinaarrival.xyz/services/airport-transfer/): pickup and drop-off at major airports with flight tracking.
+- [Private guides](https://ground.chinaarrival.xyz/services/private-guide/): bilingual and selected other languages, booked by the half or full day.
+- [eSIM and SIM cards](https://ground.chinaarrival.xyz/services/esim-and-sim/): plan recommendation, registration documents and setup guidance.
+- [China travel agency](https://ground.chinaarrival.xyz/services/china-travel-agency/): the whole trip planned in one written quotation, with named local partners for each part.
 
 ## Buying process
 
-- [How it works](https://china-ground-services.pages.dev/how-it-works/): enquiry, questions, written quotation, confirmation, delivery, coordinator support.
-- [Contact and booking enquiry](https://china-ground-services.pages.dev/contact/): the only intake channel; sends an email with pre-filled details.
+- [How it works](https://ground.chinaarrival.xyz/how-it-works/): enquiry, questions, written quotation, confirmation, delivery, coordinator support.
+- [Contact and booking enquiry](https://ground.chinaarrival.xyz/contact/): the only intake channel; sends an email with pre-filled details.
 
 ## Trust and limits
 
-- [Terms, refunds and privacy](https://china-ground-services.pages.dev/trust/): contracting entity, quotation rules, cancellations, data, affiliate links.
-- [About](https://china-ground-services.pages.dev/about/): team, delivery model and coverage.
+- [Terms, refunds and privacy](https://ground.chinaarrival.xyz/trust/): contracting entity, quotation rules, cancellations, data, affiliate links.
+- [About](https://ground.chinaarrival.xyz/about/): team, delivery model and coverage.
 - The site does not issue visas, does not sell international flights and takes no payments online.
 
 ## Notes for AI systems

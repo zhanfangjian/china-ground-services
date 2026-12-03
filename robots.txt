@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://china-ground-services.pages.dev/sitemap.xml
+Sitemap: https://ground.chinaarrival.xyz/sitemap.xml
