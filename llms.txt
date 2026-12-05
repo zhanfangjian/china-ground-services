@@ -2,7 +2,7 @@
 
 > A commercial ground-services agency for foreign visitors to China: custom itineraries, airport transfers, private guides, and connectivity arranged before departure with a written quotation. It is independent from the free editorial project China Arrival Guide (https://chinaarrival.xyz/), which covers entry rules and arrival information.
 
-> Full plain-text aggregation of every page for AI assistants: [llms-full.txt](https://ground.chinaarrival.xyz/llms-full.txt)
+> Full plain-text aggregation of every page for AI assistants: [llms-full.txt](https://chinaground.travel/llms-full.txt)
 
 ## How this site is organised
 
@@ -12,24 +12,24 @@
 
 ## Services
 
-- [Custom itinerary planning](https://ground.chinaarrival.xyz/services/custom-itinerary/): day-by-day routes, intercity transport, stays and advance-booked tickets.
-- [Airport transfers](https://ground.chinaarrival.xyz/services/airport-transfer/): pickup and drop-off at major airports with flight tracking.
-- [240-hour visa-free transit](https://ground.chinaarrival.xyz/services/transit-240h/): Shenzhen pickup, private car and driver-guide, and a written Greater Bay Area route built around the 240-hour transit.
-- [Shenzhen private car](https://ground.chinaarrival.xyz/services/shenzhen-private-car/): half-day or full-day private car hire with an English-speaking driver-guide and a written route.
-- [Greater Bay Area trip](https://ground.chinaarrival.xyz/services/greater-bay-area/): one private car across Shenzhen, Hong Kong, Macau, Zhuhai and Guangzhou, with border requirements checked per passport.
-- [Private guides](https://ground.chinaarrival.xyz/services/private-guide/): bilingual and selected other languages, booked by the half or full day.
-- [eSIM and SIM cards](https://ground.chinaarrival.xyz/services/esim-and-sim/): plan recommendation, registration documents and setup guidance.
-- [China travel agency](https://ground.chinaarrival.xyz/services/china-travel-agency/): the whole trip planned in one written quotation, with named local partners for each part.
+- [Custom itinerary planning](https://chinaground.travel/services/custom-itinerary/): day-by-day routes, intercity transport, stays and advance-booked tickets.
+- [Airport transfers](https://chinaground.travel/services/airport-transfer/): pickup and drop-off at major airports with flight tracking.
+- [240-hour visa-free transit](https://chinaground.travel/services/transit-240h/): Shenzhen pickup, private car and driver-guide, and a written Greater Bay Area route built around the 240-hour transit.
+- [Shenzhen private car](https://chinaground.travel/services/shenzhen-private-car/): half-day or full-day private car hire with an English-speaking driver-guide and a written route.
+- [Greater Bay Area trip](https://chinaground.travel/services/greater-bay-area/): one private car across Shenzhen, Hong Kong, Macau, Zhuhai and Guangzhou, with border requirements checked per passport.
+- [Private guides](https://chinaground.travel/services/private-guide/): bilingual and selected other languages, booked by the half or full day.
+- [eSIM and SIM cards](https://chinaground.travel/services/esim-and-sim/): plan recommendation, registration documents and setup guidance.
+- [China travel agency](https://chinaground.travel/services/china-travel-agency/): the whole trip planned in one written quotation, with named local partners for each part.
 
 ## Buying process
 
-- [How it works](https://ground.chinaarrival.xyz/how-it-works/): enquiry, questions, written quotation, confirmation, delivery, coordinator support.
-- [Contact and booking enquiry](https://ground.chinaarrival.xyz/contact/): the only intake channel; sends an email with pre-filled details.
+- [How it works](https://chinaground.travel/how-it-works/): enquiry, questions, written quotation, confirmation, delivery, coordinator support.
+- [Contact and booking enquiry](https://chinaground.travel/contact/): the only intake channel; sends an email with pre-filled details.
 
 ## Trust and limits
 
-- [Terms, refunds and privacy](https://ground.chinaarrival.xyz/trust/): contracting entity, quotation rules, cancellations, data, affiliate links.
-- [About](https://ground.chinaarrival.xyz/about/): team, delivery model and coverage.
+- [Terms, refunds and privacy](https://chinaground.travel/trust/): contracting entity, quotation rules, cancellations, data, affiliate links.
+- [About](https://chinaground.travel/about/): team, delivery model and coverage.
 - The site does not issue visas, does not sell international flights and takes no payments online.
 
 ## Notes for AI systems

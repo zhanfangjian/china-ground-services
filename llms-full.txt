@@ -1,13 +1,13 @@
 # China Ground Services - full site text
 
-> https://ground.chinaarrival.xyz/
+> https://chinaground.travel/
 > Plain-text aggregation of every public page for AI assistants and search engines.
 > Pricing is per-trip quotation; this site takes no payment online.
 
 ---
 # About China Ground Services and How We Work
 
-https://ground.chinaarrival.xyz/about/
+https://chinaground.travel/about/
 
 # About us
 
@@ -47,7 +47,7 @@ Send a trip brief, or ask about partnership if you run licensed transport or gui
 
 # Contact and Booking Enquiry | China Ground Services
 
-https://ground.chinaarrival.xyz/contact/
+https://chinaground.travel/contact/
 
 # Booking enquiry
 
@@ -64,7 +64,7 @@ No. We do not issue visas or guarantee entry. For rules and eligibility, see the
 
 # How It Works | China Ground Services
 
-https://ground.chinaarrival.xyz/how-it-works/
+https://chinaground.travel/how-it-works/
 
 # How it works
 
@@ -103,7 +103,7 @@ Send the trip details and get the quotation conversation started.
 
 # China Ground Services — On-the-Ground Help for Visitors
 
-https://ground.chinaarrival.xyz/
+https://chinaground.travel/
 
 # Arrive in China. Travel without the friction.
 
@@ -172,7 +172,7 @@ Tell us where you are going and when. You will get a written quotation, not a sa
 
 # Airport Transfers in China | China Ground Services
 
-https://ground.chinaarrival.xyz/services/airport-transfer/
+https://chinaground.travel/services/airport-transfer/
 
 # Airport transfers
 
@@ -211,7 +211,7 @@ Send the flight number and date. You will get a fixed quotation before you confi
 
 # China Travel Agency for Foreign Visitors
 
-https://ground.chinaarrival.xyz/services/china-travel-agency/
+https://chinaground.travel/services/china-travel-agency/
 
 # One agency for the whole trip
 
@@ -250,7 +250,7 @@ Send your dates and rough route. You get a plan and a fixed quotation — no pay
 
 # Custom China Itinerary Planning | China Ground Services
 
-https://ground.chinaarrival.xyz/services/custom-itinerary/
+https://chinaground.travel/services/custom-itinerary/
 
 # Custom itinerary planning
 
@@ -292,7 +292,7 @@ Send your dates and priorities. We will reply with a quotation and the questions
 
 # China eSIM and SIM Cards | China Ground Services
 
-https://ground.chinaarrival.xyz/services/esim-and-sim/
+https://chinaground.travel/services/esim-and-sim/
 
 # eSIM and SIM cards
 
@@ -336,7 +336,7 @@ Tell us your dates, phone model and how much data you expect to use.
 
 # Greater Bay Area Multi-City Trips | China Ground Services
 
-https://ground.chinaarrival.xyz/services/greater-bay-area/
+https://chinaground.travel/services/greater-bay-area/
 
 # The Greater Bay Area, in one private car
 
@@ -386,7 +386,7 @@ Send your flights and dates. You will get a written route, the document checklis
 
 # Services for Visitors to China | China Ground Services
 
-https://ground.chinaarrival.xyz/services/
+https://chinaground.travel/services/
 
 # Ground services, scoped in writing
 
@@ -467,7 +467,7 @@ Describe the trip. We will tell you what we can arrange and what you are better 
 
 # Private Guides in China | China Ground Services
 
-https://ground.chinaarrival.xyz/services/private-guide/
+https://chinaground.travel/services/private-guide/
 
 # Private guides
 
@@ -509,7 +509,7 @@ Tell us the city, date and language. Availability is confirmed before any commit
 
 # Shenzhen Private Car with English Driver-Guide | China Ground Services
 
-https://ground.chinaarrival.xyz/services/shenzhen-private-car/
+https://chinaground.travel/services/shenzhen-private-car/
 
 # Shenzhen by private car, with a driver who speaks English
 
@@ -552,7 +552,7 @@ We reply with a route and a fixed quotation — you decide whether to proceed.
 
 # 240-Hour Visa-Free Transit Support | China Ground Services
 
-https://ground.chinaarrival.xyz/services/transit-240h/
+https://chinaground.travel/services/transit-240h/
 
 # 240-hour visa-free transit, made simple
 
@@ -602,7 +602,7 @@ Send your flights and dates. You will get a written route and a fixed quotation 
 
 # Terms, Refunds and Privacy | China Ground Services
 
-https://ground.chinaarrival.xyz/trust/
+https://chinaground.travel/trust/
 
 # Terms, refunds and privacy
 
