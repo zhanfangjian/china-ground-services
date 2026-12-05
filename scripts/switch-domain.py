@@ -27,7 +27,9 @@ SITE_FILES = [
     "services/index.html", "services/airport-transfer/index.html",
     "services/china-travel-agency/index.html",
     "services/custom-itinerary/index.html", "services/esim-and-sim/index.html",
-    "services/private-guide/index.html", "trust/index.html",
+    "services/greater-bay-area/index.html", "services/private-guide/index.html",
+    "services/shenzhen-private-car/index.html", "services/transit-240h/index.html",
+    "trust/index.html",
 ]
 
 
