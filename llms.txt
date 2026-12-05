@@ -14,6 +14,9 @@
 
 - [Custom itinerary planning](https://ground.chinaarrival.xyz/services/custom-itinerary/): day-by-day routes, intercity transport, stays and advance-booked tickets.
 - [Airport transfers](https://ground.chinaarrival.xyz/services/airport-transfer/): pickup and drop-off at major airports with flight tracking.
+- [240-hour visa-free transit](https://ground.chinaarrival.xyz/services/transit-240h/): Shenzhen pickup, private car and driver-guide, and a written Greater Bay Area route built around the 240-hour transit.
+- [Shenzhen private car](https://ground.chinaarrival.xyz/services/shenzhen-private-car/): half-day or full-day private car hire with an English-speaking driver-guide and a written route.
+- [Greater Bay Area trip](https://ground.chinaarrival.xyz/services/greater-bay-area/): one private car across Shenzhen, Hong Kong, Macau, Zhuhai and Guangzhou, with border requirements checked per passport.
 - [Private guides](https://ground.chinaarrival.xyz/services/private-guide/): bilingual and selected other languages, booked by the half or full day.
 - [eSIM and SIM cards](https://ground.chinaarrival.xyz/services/esim-and-sim/): plan recommendation, registration documents and setup guidance.
 - [China travel agency](https://ground.chinaarrival.xyz/services/china-travel-agency/): the whole trip planned in one written quotation, with named local partners for each part.

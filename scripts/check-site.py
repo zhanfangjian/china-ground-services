@@ -88,7 +88,7 @@ def check_inventories(problems):
     hub = os.path.join(ROOT, "services", "index.html")
     actual = service_slugs()
     if os.path.exists(hub):
-        linked = set(re.findall(r'href="(?:\.\./)*services/([a-z-]+)/"', open(hub, encoding="utf-8").read()))
+        linked = set(re.findall(r'href="(?:\.\./)*services/([a-z0-9-]+)/"', open(hub, encoding="utf-8").read()))
         missing, extra = actual - linked, linked - actual
         if missing:
             problems.append(f"/services/index.html: hub missing entries for {sorted(missing)}")
@@ -102,7 +102,7 @@ def check_inventories(problems):
             target = resolve(ROOT, url.split("#")[0])
             if target is None or not os.path.exists(target):
                 problems.append(f"llms.txt: broken internal link {url}")
-        listed = set(re.findall(r"\((?:https?://[^)]+)?/services/([a-z-]+)/\)", src))
+        listed = set(re.findall(r"\((?:https?://[^)]+)?/services/([a-z0-9-]+)/\)", src))
         if actual - listed:
             problems.append(f"llms.txt: missing services {sorted(actual - listed)}")
         if listed - actual:
@@ -238,7 +238,7 @@ def main():
 
         types = [d.get("@type") for d in parsed if isinstance(d, dict)]
 
-        m = re.match(r"^/services/([a-z-]+)/index\.html$", rel)
+        m = re.match(r"^/services/([a-z0-9-]+)/index\.html$", rel)
         if m:
             svcs = [d for d in parsed if isinstance(d, dict) and d.get("@type") == "Service"]
             if len(svcs) != 1:
