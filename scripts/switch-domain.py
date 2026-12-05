@@ -25,6 +25,7 @@ SITE_FILES = [
     "robots.txt", "sitemap.xml",
     "about/index.html", "contact/index.html", "how-it-works/index.html",
     "services/index.html", "services/airport-transfer/index.html",
+    "services/china-travel-agency/index.html",
     "services/custom-itinerary/index.html", "services/esim-and-sim/index.html",
     "services/private-guide/index.html", "trust/index.html",
 ]
